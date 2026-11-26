@@ -53,9 +53,6 @@ a { color: inherit; text-decoration: none; }
 .figure-card { margin: 0; padding: 16px; border: 1px solid var(--line); border-radius: 22px; background: white; box-shadow: 0 20px 60px rgba(31, 67, 121, .09); }
 .figure-card img { display: block; width: 100%; height: auto; border-radius: 12px; }
 .figure-card figcaption { padding: 16px 14px 6px; color: var(--muted); font-size: 13px; text-align: center; }
-.scientific-effects-panels { display: grid; grid-template-columns: 58fr 40fr; gap: 22px; align-items: center; }
-.scientific-effects-panel { min-width: 0; }
-.panel-caption { display: block; margin-top: 12px; color: var(--muted); font-size: 12px; text-align: center; }
 .benchmark-section { max-width: none; padding-left: max(24px, calc((100vw - 1180px) / 2)); padding-right: max(24px, calc((100vw - 1180px) / 2)); background: #f2f6fc; }
 .eyebrow.orange { color: var(--orange); }
 .track-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 30px; }
@@ -87,10 +84,12 @@ a { color: inherit; text-decoration: none; }
 .bottleneck-figure { max-width: 900px; margin: 0 auto; }
 
 .table-shell { overflow-x: auto; border: 1px solid #ccd9ee; border-radius: 18px; background: white; box-shadow: 0 16px 44px rgba(40,57,112,.09); }
-.ablation-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-.ablation-table th { padding: 15px 18px; color: white; background: linear-gradient(110deg, #174b9f, #6040b8); text-align: right; font-size: 12px; letter-spacing: .035em; }
-.ablation-table th:first-child, .ablation-table td:first-child { text-align: left; }
-.ablation-table td { padding: 14px 18px; border-bottom: 1px solid #e7edf7; text-align: right; }
+.ablation-table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.ablation-table thead th { padding: 14px 18px; color: #173f84; background: #edf3ff; text-align: right; font-size: 12px; }
+.ablation-table th:first-child { text-align: left; }
+.ablation-table tbody th, .ablation-table td { padding: 12px 18px; border-bottom: 1px solid #e7edf7; }
+.ablation-table tbody th { font-weight: 650; }
+.ablation-table td { text-align: right; white-space: nowrap; }
 .ablation-table tbody tr:nth-child(odd) { background: #f7f9fe; }
 .ablation-table tbody tr:hover { background: #edf3ff; }
 .ablation-table .gain { color: #155f48; font-weight: 800; }
@@ -109,7 +108,6 @@ footer strong { color: var(--ink); }
 .flag-counter img { display: block; width: 100%; height: auto; margin: 0 auto; }
 
 @media (max-width: 760px) {
-  .scientific-effects-panels { grid-template-columns: 1fr; gap: 28px; }
   .nav-links { display: none; }
   .hero { padding-top: 72px; }
   .metric-strip { grid-template-columns: 1fr 1fr; }
@@ -126,5 +124,10 @@ footer strong { color: var(--ink); }
 
 @media (max-width: 480px) {
   .result-callouts { grid-template-columns: 1fr; }
-  .ablation-table { min-width: 660px; }
+  .ablation-table { font-size: 12px; }
+  .ablation-table thead th, .ablation-table tbody th, .ablation-table td { padding: 8px 6px; }
+}
+
+@media (max-width: 360px) {
+  .ablation-table thead th, .ablation-table tbody th, .ablation-table td { padding-inline: 4px; }
 }

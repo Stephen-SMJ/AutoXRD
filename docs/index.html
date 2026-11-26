@@ -6,7 +6,7 @@
   <meta name="description" content="AutoXRD: autonomous LLM agents and comprehensive evaluation for powder X-ray diffraction analysis.">
   <title>AutoXRD | Autonomous Powder Diffraction Analysis</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261014">
+  <link rel="stylesheet" href="styles.css?v=20261126">
 </head>
 <body>
   <main>
@@ -16,7 +16,7 @@
     </nav>
     <header class="hero" id="top">
       <div class="hero-glow hero-glow-one"></div><div class="hero-glow hero-glow-two"></div>
-      <h1><span>AutoXRD</span><small>Autonomous LLM Agents and Comprehensive Evaluation for Powder Diffraction Analysis</small></h1>
+      <h1><span>AutoXRD</span><small>Autonomous Large Language Model Agents and Comprehensive Evaluation for Powder X-Ray Diffraction Analysis</small></h1>
       <p class="hero-copy">Verifiable, stepwise powder X-ray diffraction analysis with executable crystallographic backends and scientific checks.</p>
       <div class="publication-links">
         <a class="pill-link" href="https://arxiv.org/pdf/2609.00070" target="_blank" rel="noopener noreferrer"><span class="pill-icon">↗</span><span><strong>Paper</strong><small>arXiv PDF</small></span></a>
@@ -25,54 +25,84 @@
       </div>
       <div class="metric-strip" aria-label="Study highlights">
         <div><strong>134</strong><span>XRD tasks</span></div><div><strong>10</strong><span>recent LLMs</span></div>
-        <div><strong>1,340</strong><span>model–task runs</span></div><div><strong>625.6M</strong><span>trajectory tokens</span></div>
+        <div><strong>1,340</strong><span>agent runs</span></div><div><strong>625.6M</strong><span>tokens</span></div>
       </div>
     </header>
     <section class="section abstract-section">
-      <div class="section-heading"><span class="eyebrow">Overview</span><h2>From plausible answers to verifiable XRD workflows</h2></div>
+      <div class="section-heading"><span class="eyebrow">Overview</span><h2>Automating and evaluating powder diffraction analysis</h2></div>
       <div class="abstract-card">
-        <p>Powder X-ray diffraction is central to materials characterization, yet reliable end-to-end automation remains challenging. AutoXRD organizes powder-XRD analysis into stepwise refinement procedures, grounds actions in observed evidence, and applies deterministic crystallographic and physical checks before accepting a result.</p>
-        <p>XRDBench evaluates the resulting agents through 100 diagnostic questions and 34 executable workflows across eleven XRD task families. Across ten models, performance decreases from 61.9 on diagnostic QA to 53.7 on E2E workflows, exposing persistent limitations in quantitative reasoning, indexing, Rietveld refinement, and controlled termination.</p>
+        <p>Powder X-ray diffraction is central to structural and phase characterization. AutoXRD organizes powder diffraction analysis into refinement stages, uses diffraction diagnostics to select actions, and checks the resulting fits against predefined crystallographic and physical criteria.</p>
+        <p>XRDBench includes 100 tasks on scientific reasoning and decision-making and 34 end-to-end workflows across eleven diffraction task families. Across ten models, the mean score drops from 61.9 on XRDBench-QA to 53.7 on XRDBench-E2E.</p>
       </div>
     </section>
     <section class="section method-section" id="method">
-      <div class="section-heading centered"><span class="eyebrow">Method</span><h2>AutoXRD: evidence-preserving scientific execution</h2><p>Planning, refinement backends, physical validation, and auditable trajectories in one agent framework.</p></div>
-      <figure class="figure-card wide-figure"><a href="assets/figures/autoxrd-architecture.pdf"><img src="assets/figures/autoxrd-architecture.png" alt="Architecture of AutoXRD and XRDBench"></a><figcaption><strong>AutoXRD overview.</strong> Skill-guided planning, executable XRD tools, deterministic checks, and evidence-preserving refinement trajectories.</figcaption></figure>
+      <div class="section-heading centered"><span class="eyebrow">Method</span><h2>AutoXRD: an agent for powder diffraction analysis</h2><p>Skill-guided planning, executable crystallographic software, and scientific validation.</p></div>
+      <figure class="figure-card wide-figure">
+        <a href="assets/figures/autoxrd-architecture.pdf?v=20261126"><img src="assets/figures/autoxrd-architecture.png?v=20261126" width="2400" height="1516" loading="lazy" decoding="async" alt="AutoXRD input, agent runtime, skill-guided planning, refinement action graph, and the XRDBench evaluation protocol"></a>
+        <figcaption><strong>Overview of AutoXRD and XRDBench.</strong> AutoXRD plans and executes refinement steps and validates the resulting fits. XRDBench evaluates diagnostic reasoning and end-to-end analysis.</figcaption>
+      </figure>
     </section>
 
     <section class="section benchmark-section" id="xrdbench">
-      <div class="section-heading centered"><span class="eyebrow orange">Benchmark</span><h2>XRDBench evaluates reasoning and execution</h2><p>Two complementary tracks test isolated scientific decisions and their composition into executable XRD workflows.</p></div>
+      <div class="section-heading centered"><span class="eyebrow orange">Benchmark</span><h2>XRDBench evaluates reasoning and execution</h2><p>One track tests individual scientific decisions; the other tests complete XRD analyses.</p></div>
       <div class="track-grid">
-        <article class="track-card qa-card"><span class="track-tag">XRDBench-QA</span><strong>100</strong><h3>Diagnostic tasks</h3><p>Refinement decisions, residual interpretation, parameter recovery, phase analysis, and refinement-history assessment.</p><ul><li>30 easy · 40 medium · 30 hard</li><li>Maximum 20 tool calls</li><li>Exact, objective, and scientific evaluation</li></ul></article>
-        <article class="track-card e2e-card"><span class="track-tag">XRDBench-E2E</span><strong>34</strong><h3>Executable workflows</h3><p>State-changing analyses across eleven XRD task families with artifacts, execution gates, and physical validation.</p><ul><li>Measured diffraction patterns</li><li>Maximum 50 agent steps</li><li>Artifact 15% · Metrics 55% · Judge 30%</li></ul></article>
+        <article class="track-card qa-card"><span class="track-tag">XRDBench-QA</span><strong>100</strong><h3>Diagnostic tasks</h3><p>Refinement decisions, residual interpretation, parameter recovery, phase analysis, and refinement-history assessment.</p><ul><li>30 easy · 40 medium · 30 hard</li><li>Maximum 20 tool calls</li><li>Exact matching, objective metrics, and scientific assessment</li></ul></article>
+        <article class="track-card e2e-card"><span class="track-tag">XRDBench-E2E</span><strong>34</strong><h3>End-to-end workflows</h3><p>Eleven task families using measured X-ray and neutron powder patterns, with execution and physical validation checks.</p><ul><li>11 medium · 23 hard</li><li>Maximum 50 agent steps</li><li>Artifact validity 15% · Objective metrics 55% · Scientific judgment 30%</li></ul></article>
       </div>
-      <figure class="figure-card"><a href="assets/figures/xrdbench-composition.pdf"><img src="assets/figures/xrdbench-composition.svg" alt="XRDBench task composition across QA and E2E tracks"></a><figcaption><strong>XRDBench composition.</strong> The two tracks contain 134 tasks spanning diagnostic capabilities and eleven executable XRD task families.</figcaption></figure>
+      <figure class="figure-card">
+        <a href="assets/figures/xrdbench-composition.pdf?v=20261126"><img src="assets/figures/xrdbench-composition.png" width="2400" height="1054" loading="lazy" decoding="async" alt="Three-ring chart and task counts for nine XRDBench-QA capabilities and eleven XRDBench-E2E task families"></a>
+        <figcaption><strong>XRDBench composition.</strong> The rings group 134 tasks by track, capability, and task family.</figcaption>
+      </figure>
     </section>
 
     <section class="section results-section" id="results">
-      <div class="section-heading centered"><span class="eyebrow">Evaluation</span><h2>Large-scale evaluation of ten recent LLMs</h2><p>1,340 model–task runs reveal a clear gap between bounded scientific reasoning and autonomous workflow execution.</p></div>
+      <div class="section-heading centered"><span class="eyebrow">Results</span><h2>Evaluating ten LLMs on XRDBench</h2><p>Seven models score lower on end-to-end workflows than on the QA track.</p></div>
       <div class="result-callouts">
         <article><span>Overall mean</span><strong>57.8</strong><p>out of 100 across the two tracks</p></article>
-        <article><span>QA mean</span><strong>61.9</strong><p>bounded diagnostic reasoning</p></article>
+        <article><span>QA mean</span><strong>61.9</strong><p>scientific reasoning and decisions</p></article>
         <article class="accent-orange"><span>E2E mean</span><strong>53.7</strong><p>executable XRD workflows</p></article>
         <article class="accent-violet"><span>Best overall</span><strong>81.1</strong><p>GPT-5.6 Sol</p></article>
       </div>
-      <figure class="figure-card"><a href="assets/figures/overall-performance.pdf"><img src="assets/figures/overall-performance.svg" alt="Overall, QA, and E2E performance of ten language models"></a><figcaption><strong>Overall performance.</strong> Scores combine XRDBench-QA and XRDBench-E2E with equal track weight.</figcaption></figure>
-
-      <div class="subsection-heading"><span class="eyebrow">Fine-grained analysis</span><h3>Capability profiles expose different scientific bottlenecks</h3></div>
-      <figure class="figure-card"><a href="assets/figures/capability-radar.pdf"><img src="assets/figures/capability-radar.svg" alt="Fine-grained capability radar charts for QA and E2E tasks"></a><figcaption><strong>Capability profiles.</strong> Models are relatively strong at refinement-history assessment and result acceptance, but remain weak at action selection, phase quantification, indexing, and Rietveld refinement.</figcaption></figure>
-
-      <div class="subsection-heading"><span class="eyebrow">Efficiency</span><h3>Accuracy, execution time, tokens, steps, and cost</h3></div>
-      <figure class="figure-card"><a href="assets/figures/efficiency-tradeoffs.pdf"><img src="assets/figures/efficiency-tradeoffs.svg" alt="Efficiency and cost-effectiveness trade-offs across ten models"></a><figcaption><strong>Efficiency and cost-effectiveness.</strong> Resource means pool all 134 tasks per model; GPT-5.6 Luna provides the strongest score–cost trade-off.</figcaption></figure>
-
-      <div class="subsection-heading"><span class="eyebrow orange">Workflow bottlenecks</span><h3>Scientific bottlenecks and component effects</h3></div>
-      <figure class="figure-card scientific-effects-figure">
-        <div class="scientific-effects-panels">
-          <div class="scientific-effects-panel"><a href="assets/figures/e2e-bottlenecks.pdf"><img src="assets/figures/e2e-bottlenecks.svg" alt="Heatmap of XRDBench-E2E scores, scoring-gate and completion rates, and effective evaluation components across eleven task families"></a><span class="panel-caption">(a) End-to-end task-family bottlenecks</span></div>
-          <div class="scientific-effects-panel"><a href="assets/figures/ablation-study.pdf"><img src="assets/figures/ablation-study.svg" alt="Full-system score gains from six AutoXRD components on GPT-5.6 Luna"></a><span class="panel-caption">(b) AutoXRD component effects</span></div>
-        </div>
-        <figcaption><strong>Figure 5: Scientific bottlenecks and component effects.</strong> (a) XRDBench-E2E scores, scoring-gate and completion rates, and effective evaluation components across eleven task families, averaged over ten models. (b) Full-system score gains from six AutoXRD components.</figcaption>
+      <figure class="figure-card">
+        <a href="assets/figures/overall-performance.pdf?v=20261126"><img src="assets/figures/overall-performance.png" width="2400" height="1097" loading="lazy" decoding="async" alt="Overall, QA, and end-to-end scores for ten language models, with 95% bootstrap intervals for overall scores"></a>
+        <figcaption><strong>Overall performance.</strong> The two tracks receive equal weight in the overall score. Error bars show 95% task-bootstrap confidence intervals for the overall score.</figcaption>
       </figure>
+
+      <div class="subsection-heading"><span class="eyebrow">Fine-grained analysis</span><h3>Performance across XRD capabilities</h3></div>
+      <figure class="figure-card">
+        <a href="assets/figures/capability-radar.pdf"><img src="assets/figures/capability-radar.png" width="2500" height="1062" loading="lazy" decoding="async" alt="One radar chart per model comparing nine QA capabilities and nine end-to-end reporting domains"></a>
+        <figcaption><strong>Capability profiles.</strong> Models score highest on refinement-history assessment and result acceptance in QA. Action selection and phase quantification are among the weakest QA capabilities.</figcaption>
+      </figure>
+
+      <div class="subsection-heading"><span class="eyebrow orange">Workflow bottlenecks</span><h3>Validation, completion, and scientific accuracy</h3></div>
+      <figure class="figure-card bottleneck-figure">
+        <a href="assets/figures/e2e-bottlenecks.pdf?v=20261126"><img src="assets/figures/e2e-bottlenecks.png" width="1800" height="1127" loading="lazy" decoding="async" alt="Heatmap of scores, validation rates, output completeness, and evaluation components across eleven end-to-end task families"></a>
+        <figcaption><strong>End-to-end workflow bottlenecks.</strong> Across ten models, indexing averages 37.7 despite a 90% validation pass rate. Rietveld refinement produces complete outputs in only half of runs.</figcaption>
+      </figure>
+
+      <div class="subsection-heading"><span class="eyebrow">Model comparison</span><h3>Cross-track rankings and efficiency</h3></div>
+      <figure class="figure-card">
+        <a href="assets/figures/ranking-efficiency.pdf"><img src="assets/figures/ranking-efficiency.png" width="2600" height="1228" loading="lazy" decoding="async" alt="Six panels comparing QA and end-to-end scores and ranks, and overall score versus runtime, model turns, tokens, and estimated inference cost"></a>
+        <figcaption><strong>Cross-track rankings and efficiency.</strong> The tracks show moderate agreement (Pearson r = 0.557, Spearman ρ = 0.648). Resource means pool 134 tasks per model.</figcaption>
+      </figure>
+
+      <div class="subsection-heading"><span class="eyebrow">Component ablation</span><h3 id="ablation-title">Which components improve QA performance?</h3></div>
+      <div class="table-shell">
+        <table class="ablation-table" aria-labelledby="ablation-title" aria-describedby="ablation-note">
+          <thead>
+            <tr><th scope="col">Component</th><th scope="col">Without</th><th scope="col">With</th><th scope="col">Gain (pts)</th><th scope="col">Relative gain</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Result acceptance checks</th><td>72.50</td><td>90.00</td><td class="gain">+17.5</td><td>+24.1%</td></tr>
+            <tr><th scope="row">Final scientific review</th><td>62.71</td><td>79.80</td><td class="gain">+17.1</td><td>+27.2%</td></tr>
+            <tr><th scope="row">Domain procedures</th><td>66.66</td><td>69.14</td><td class="gain">+2.5</td><td>+3.7%</td></tr>
+            <tr><th scope="row">Pattern QC</th><td>74.07</td><td>75.65</td><td class="gain">+1.6</td><td>+2.1%</td></tr>
+            <tr><th scope="row">Residual reasoning</th><td>88.35</td><td>89.62</td><td class="gain">+1.3</td><td>+1.4%</td></tr>
+            <tr><th scope="row">Staged refinement</th><td>40.55</td><td>41.68</td><td class="gain">+1.1</td><td>+2.8%</td></tr>
+          </tbody>
+        </table>
+        <p class="table-note" id="ablation-note">GPT-5.6 Luna on matched XRDBench-QA cases. Relative gains use the score without the component as the baseline.</p>
+      </div>
     </section>
 
     <section class="citation-section">
